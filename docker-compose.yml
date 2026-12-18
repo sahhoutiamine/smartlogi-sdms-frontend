@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build: .
+    container_name: smartlogi-frontend
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+
+volumes:
+  node_modules:
